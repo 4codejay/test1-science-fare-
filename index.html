@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bionic Reading Lab - Science Fair Project</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>🧠 Bionic Reading Lab</h1>
+    <p>Science Fair Experiment: Measuring Reading Efficiency</p>
+  </div>
+  
+  <div class="controls">
+    <h3>📝 Test Passage</h3>
+    <textarea id="input">The concept of bionic reading is based on the hypothesis that the human brain can recognize words more quickly when only the initial letters are highlighted in bold. This technique supposedly guides the eye through text with artificial fixation points, potentially increasing reading speed and comprehension. Scientists and educators are increasingly interested in how typography and visual design can enhance cognitive processing and reduce reading fatigue, especially for individuals with attention disorders or dyslexia.</textarea>
+    
+    <div class="slider-container">
+      <label for="boldSlider">Bolding Percentage: <span id="boldValue">40%</span></label>
+      <input type="range" min="10" max="90" value="40" class="slider" id="boldSlider">
+    </div>
+    
+    <div class="button-group">
+      <button onclick="startExperiment()" class="btn-primary">🚀 Start Reading Test</button>
+      <button onclick="showNormal()" class="btn-secondary">👁️ Show Normal Text</button>
+      <button onclick="clearData()" class="btn-danger">🗑️ Clear All Data</button>
+    </div>
+  </div>
+
+  <div class="timer-section" id="timerSection">
+    <h3>⏱️ Timer</h3>
+    <div class="timer" id="timer">0.0s</div>
+    <button onclick="finishReading()" id="finishBtn" class="btn-success">✓ Finished Reading</button>
+  </div>
+
+  <div id="output" class="output-text">Click "Start Reading Test" to begin...</div>
+
+  <div class="results" id="results">
+    <h3>📊 Experiment Results</h3>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="avgWPM">--</div>
+        <div class="stat-label">Avg WPM</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="totalTrials">0</div>
+        <div class="stat-label">Total Trials</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="bestWPM">--</div>
+        <div class="stat-label">Best WPM</div>
+      </div>
+    </div>
+    
+    <div class="chart-container">
+      <canvas id="resultsChart"></canvas>
+    </div>
+    
+    <div class="trial-log" id="trialLog"></div>
+    
+    <div class="button-group">
+      <button onclick="exportData()" class="btn-primary">📥 Export Data as CSV</button>
+      <button onclick="exportChart()" class="btn-secondary">📊 Export Chart as Image</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
